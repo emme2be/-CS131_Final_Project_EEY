@@ -1,0 +1,9 @@
+*.class
+*.jar
+bin/
+target/
+build/
+.classpath
+.project
+.settings/
+.metadata/
