@@ -32,42 +32,48 @@ public static void main(String [] args) {
     System.out.println("Stored item: " + container.getItem().getName());
 
 int choice = 0;
-	while (choice != 9) {
+
+while (choice != 9) {
+    clear();
     displayMenu();
     choice = input.nextInt();
 
     if (choice == 1) {
-    manager.viewInventory();
-    }
+            manager.viewInventory();
+        }
     else if (choice == 2) {
-    addInventoryItem(input, manager);
-    }
-    else if (choice == 3) {
-    searchInventory(input, manager);
-    }
-    else if (choice == 4) {
-    updateInventory(input, manager);
-    }
-    else if (choice == 5) {
-    viewLowStock(manager);
-    }
-    else if (choice == 6) {
-    manager.viewExpirationReminders();
-    }
-    else if (choice == 7) {
-    recordWaste(input, manager);
-    }
-    else if (choice == 8) {
-    manager.generateReport();
-    }
-    else if (choice != 9) {
-    System.out.println("Invalid choice. Please try again.");
-    }
+            addInventoryItem(input, manager);
+        }
+        else if (choice == 3) {
+            searchInventory(input, manager);
+        }
+        else if (choice == 4) {
+            updateInventory(input, manager);
+        }
+        else if (choice == 5) {
+            viewLowStock(manager);
+        }
+        else if (choice == 6) {
+            manager.viewExpirationReminders();
+        }
+        else if (choice == 7) {
+            recordWaste(input, manager);
+        }
+        else if (choice == 8) {
+            manager.generateReport();
+        }
+        else if (choice != 9) {
+            System.out.println("Invalid choice. Please try again.");
+        }
+
+        if (choice != 9) {
+            pause(input);
+        }
     }
 
     System.out.println("Thank you for using Smart Stock!");
     input.close();
-    }
+}
 
 
 /**
@@ -241,10 +247,16 @@ public static void recordWaste(Scanner input, InventoryManager manager) {
     System.out.println("Item not found.");
     }
     }
-	public static void clear() {
-	    for (int i = 0; i < 50; i++) {
-	        System.out.println();
-	    }
-	}
+public static void clear() {
+    // Move the cursor to the top-left corner, clear the screen,
+    // and clear the lines that scrolled off the screen.
+    System.out.print("\033[H\033[2J\033[3J");
+    System.out.flush();
+}
+public static void pause(Scanner input) {
+    System.out.println("\nPress Enter to continue...");
+    input.nextLine();
+    input.nextLine();
+}
 }
  
